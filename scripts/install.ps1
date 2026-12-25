@@ -1,6 +1,6 @@
 param(
     [switch]$Uninstall,
-    [string]$BaseUrl = ""
+    [string]$BaseUrl = "https://raw.githubusercontent.com/ragiharshithreddy/ctrlv-png/refs/heads/main"
 )
 
 $ErrorActionPreference = "Stop"
@@ -65,7 +65,7 @@ elseif ($BaseUrl -ne "") {
     $runArgs      = $s.Arguments
 }
 else {
-    throw "No local repo files found. Either run this from inside the repo folder, or pass -BaseUrl '<your-repo-raw-url>'."
+    throw "No local repo files found. Run this from inside the repo folder, or pass -BaseUrl explicitly."
 }
 
 $s.WorkingDirectory = $InstallDir

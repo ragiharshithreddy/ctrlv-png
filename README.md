@@ -65,17 +65,17 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
 
 Or just double-click **`scripts\Install-CtrlVPngWatcher.bat`**.
 
-### Option 2: Direct PowerShell `irm` one-liner (once pushed to GitHub)
-After pushing this repo to GitHub, open `scripts\install.ps1`, set your repo's raw URL as the default `-BaseUrl`, and share this one-liner in your README:
+### Option 2: Direct PowerShell `irm` one-liner
+Run this in PowerShell from anywhere on Windows:
 
 ```powershell
-irm <your-raw-install.ps1-url> | iex
+irm https://raw.githubusercontent.com/ragiharshithreddy/ctrlv-png/refs/heads/main/scripts/install.ps1 | iex
 ```
 
-Or pass `-BaseUrl` directly without editing `install.ps1`:
+Or pass `-BaseUrl` explicitly:
 
 ```powershell
-$u = "<your-raw-repo-base-url>"; & ([scriptblock]::Create((irm "$u/scripts/install.ps1"))) -BaseUrl $u
+$u = "https://raw.githubusercontent.com/ragiharshithreddy/ctrlv-png/refs/heads/main"; & ([scriptblock]::Create((irm "$u/scripts/install.ps1"))) -BaseUrl $u
 ```
 
 *(Always read scripts before running them from the internet—this one is short, plain text, and right there in `scripts/install.ps1`.)*

@@ -15,17 +15,12 @@ git remote add origin https://github.com/ragiharshithreddy/ctrlv-png.git
 git push -u origin main
 ```
 
-## Step 2: Set up the `irm` one-liner
-1. Copy the raw file URL of `scripts/install.ps1` from your GitHub repo (using the **Raw** button on GitHub) and the raw base URL of the repo root (without a trailing slash).
-2. In `scripts/install.ps1`, optionally put that raw repo base URL as the default value of `-BaseUrl`:
-   ```powershell
-   [string]$BaseUrl = "<your-raw-repo-base-url>"
-   ```
-3. Commit and push the update.
-4. Put the exact `irm` one-liner in `README.md` so anyone can run it in PowerShell:
-   ```powershell
-   irm <your-raw-install.ps1-url> | iex
-   ```
+## Step 2: Share the `irm` one-liner
+Your `scripts/install.ps1` and `README.md` are already configured with your live raw GitHub URL:
+
+```powershell
+irm https://raw.githubusercontent.com/ragiharshithreddy/ctrlv-png/refs/heads/main/scripts/install.ps1 | iex
+```
 
 *(Tip: once everything is stable, create a git tag like `v1.0.0` and point the `irm` URL at the tag instead of `main` so installs stay predictable.)*
 
