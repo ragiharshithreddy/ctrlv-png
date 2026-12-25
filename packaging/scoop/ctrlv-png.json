@@ -4,7 +4,7 @@
     "homepage": "https://github.com/ragiharshithreddy/ctrlv-png",
     "license": "MIT",
     "url": "https://github.com/ragiharshithreddy/ctrlv-png/releases/download/v1.0.0/CtrlVPngWatcher.exe",
-    "hash": "REPLACE_WITH_SHA256_FROM_RELEASE",
+    "hash": "dfcdc5531f9dcde74364352a35dbee16b649be1796a8d5a181c847bba00db722",
     "bin": "CtrlVPngWatcher.exe",
     "shortcuts": [
         [
