@@ -1,0 +1,19 @@
+{
+    "version": "1.0.0",
+    "description": "Press Ctrl+V inside any Windows File Explorer folder to save a copied web image as PNG via a Save As dialog.",
+    "homepage": "https://github.com/ragiharshithreddy/ctrlv-png",
+    "license": "MIT",
+    "url": "https://github.com/ragiharshithreddy/ctrlv-png/releases/download/v1.0.0/CtrlVPngWatcher.exe",
+    "hash": "REPLACE_WITH_SHA256_FROM_RELEASE",
+    "bin": "CtrlVPngWatcher.exe",
+    "shortcuts": [
+        [
+            "CtrlVPngWatcher.exe",
+            "Ctrl+V PNG"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/ragiharshithreddy/ctrlv-png/releases/download/v$version/CtrlVPngWatcher.exe"
+    }
+}

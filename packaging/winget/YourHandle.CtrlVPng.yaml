@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.singleton.1.6.0.schema.json
+PackageIdentifier: ragiharshithreddy.CtrlVPng
+PackageVersion: 1.0.0
+PackageLocale: en-US
+Publisher: ragiharshithreddy
+PublisherUrl: https://github.com/<your-username>
+PackageName: Ctrl+V PNG
+PackageUrl: https://github.com/<your-username>/<your-repo>
+License: MIT
+LicenseUrl: https://github.com/<your-username>/<your-repo>/blob/main/LICENSE
+ShortDescription: Press Ctrl+V in any File Explorer folder to save a clipboard image as PNG.
+Description: >-
+  Lightweight zero-dependency Windows utility that intercepts Ctrl+V inside File Explorer
+  and the Desktop only when a raw image is on the clipboard, opening a Save As PNG dialog
+  pointed at the current folder. Normal file and text pasting remains untouched.
+Moniker: ctrlv-png
+Tags:
+  - clipboard
+  - image
+  - png
+  - explorer
+  - productivity
+  - windows
+Installers:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/<your-username>/<your-repo>/releases/download/v1.0.0/CtrlVPngWatcher.exe
+    InstallerSha256: REPLACE_WITH_SHA256_FROM_RELEASE
+    Commands:
+      - ctrlv-png
+ManifestType: singleton
+ManifestVersion: 1.6.0
