@@ -54,8 +54,24 @@ ctrlv-png/
 
 ## How to Install & Use on Windows
 
-### Option 1: From the repo folder (PowerShell — quickest right now)
-Clone or download the repo, open PowerShell inside the folder, and run:
+### Option 1: One-line PowerShell install *(Easiest — No Git needed)*
+Uses only built-in Windows PowerShell. Open **PowerShell** from the Start menu and run:
+
+```powershell
+irm https://raw.githubusercontent.com/ragiharshithreddy/ctrlv-png/refs/heads/main/scripts/install.ps1 | iex
+```
+
+*(Always read scripts before running them from the internet—this one is short, plain text, and right there in `scripts/install.ps1`.)*
+
+### Option 2: Download ZIP to Downloads *(No Git needed)*
+1. On this GitHub repo page, click the green **`<> Code`** button → **Download ZIP** (it saves straight to your **Downloads** folder).
+2. Open **Downloads**, right-click `ctrlv-png-main.zip`, and select **Extract All…**
+3. Open the extracted `ctrlv-png-main` folder → open `scripts` → double-click **`Install-CtrlVPngWatcher.bat`**.
+   *(Or open PowerShell inside that folder and run `powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1`.)*
+4. Done! You can safely delete the ZIP and extracted folder from Downloads afterward—the app is already installed to `%LOCALAPPDATA%\CtrlVPngWatcher`.
+
+### Option 3: Clone with Git *(Requires Git installed)*
+Only choose this option if you already have **Git** installed on Windows:
 
 ```powershell
 git clone https://github.com/ragiharshithreddy/ctrlv-png.git
@@ -63,25 +79,18 @@ cd ctrlv-png
 powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
 ```
 
-Or just double-click **`scripts\Install-CtrlVPngWatcher.bat`**.
+### Option 4: Winget & Scoop *(Upcoming)*
+Official `winget install` and `scoop install` support is planned as an upcoming update once the first tagged release is live. Template manifests are parked in `packaging/` for later.
 
-### Option 2: Direct PowerShell `irm` one-liner
-Run this in PowerShell from anywhere on Windows:
+---
 
-```powershell
-irm https://raw.githubusercontent.com/ragiharshithreddy/ctrlv-png/refs/heads/main/scripts/install.ps1 | iex
-```
+## Install Once, Use Forever
 
-Or pass `-BaseUrl` explicitly:
+**You only need to run the installer once.** It copies the app into `%LOCALAPPDATA%\CtrlVPngWatcher` and adds a shortcut to your Windows **Startup** folder, so it starts silently in the background every time you sign in—no need to keep running commands again and again.
 
-```powershell
-$u = "https://raw.githubusercontent.com/ragiharshithreddy/ctrlv-png/refs/heads/main"; & ([scriptblock]::Create((irm "$u/scripts/install.ps1"))) -BaseUrl $u
-```
-
-*(Always read scripts before running them from the internet—this one is short, plain text, and right there in `scripts/install.ps1`.)*
-
-### Option 3: Winget & Scoop *(Upcoming)*
-Official `winget install` and `scoop install` support is planned as an upcoming update once the repo and first tagged release are live. Template manifests are parked in `packaging/` for when we're ready to submit.
+- **To update later:** Just re-run Option 1 (it safely stops the old version and replaces it).
+- **To pause for now:** Right-click the **Ctrl+V Image to PNG** icon in the system tray → **Exit** (it’ll come back next time you restart your PC).
+- **To remove permanently:** See [Uninstall](#uninstall) below.
 
 ---
 
